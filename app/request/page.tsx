@@ -6,7 +6,7 @@ import { useState } from "react";
 import { Card, Logo, Notice, Spinner, primaryButton, type Message } from "../ui";
 
 // The Supabase function that receives the form. Paste its URL here.
-const CONTACT_ENDPOINT = "PASTE_FUNCTION_URL_HERE";
+const CONTACT_ENDPOINT = "https://wkdnktmzbfciwoijkgvs.supabase.co/functions/v1/contact";
 
 const BUSINESS_TYPES = ["Kirana or grocery", "Petrol pump", "Shop or showroom", "Other"];
 const NEEDS = ["Permanent worker", "Shift or temporary worker", "Just a question"];
