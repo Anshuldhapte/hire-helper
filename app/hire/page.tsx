@@ -22,6 +22,8 @@ import { checkInMessage, matchInviteMessage, whatsappLink, whatsappShareLink } f
 import { pickCandidates, workersAsApplicants } from "@/lib/workers";
 import Link from "next/link";
 import { useLocalWorkers, workerPool } from "../workerStore";
+import { logOut, useAccount } from "../accountStore";
+import { verification, type Shop } from "@/lib/account";
 import { getRecognition, voiceFor, speak, useMicSupported, useVoices, type Recognition } from "../speech";
 import {
   Card,
@@ -152,7 +154,34 @@ function CopyButton({ text, label }: { text: string; label: string }) {
   );
 }
 
+// Only logged-in owners with shop details can hire, so every invite comes from a known shop.
 export default function HirePage() {
+  const account = useAccount();
+  if (account === "loading") return null;
+  if (!account || !account.shop) {
+    return (
+      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 py-8">
+        <Link href="/" aria-label="Kaam Pakka home">
+          <Logo />
+        </Link>
+        <Card>
+          <h1 className="text-xl font-bold">{account ? "Add your shop details first" : "Log in to hire"}</h1>
+          <p className="mt-1 text-base text-muted">
+            {account
+              ? "Workers see your shop name on every invite, so they know who is calling."
+              : "One minute with your mobile number. Workers don't need to log in."}
+          </p>
+          <Link href={account ? "/account" : "/login?next=/hire"} className={`${primaryButton} mt-4 w-full`}>
+            {account ? "Add shop details" : "Log in"}
+          </Link>
+        </Card>
+      </main>
+    );
+  }
+  return <HireScreen shop={account.shop} verified={verification(account).verified} />;
+}
+
+function HireScreen({ shop, verified }: { shop: Shop; verified: boolean }) {
   // ---- Step 1 ----
   const [description, setDescription] = useState("");
   const [creating, setCreating] = useState(false);
@@ -471,6 +500,17 @@ export default function HirePage() {
           <p className="mt-3 text-[18px] font-semibold leading-snug">स्टाफ पक्का, काम पक्का</p>
           <p className="text-sm text-muted">Trusted staff. Confirmed jobs.</p>
           <p className="mt-3 text-base font-medium text-brand-700">A shortlist of 3 trusted workers, not 40 random calls.</p>
+          <div className="mt-4 flex items-center justify-between gap-2 rounded-2xl bg-white px-3 py-2 ring-1 ring-brand-100">
+            <Link href="/account" className="min-w-0 text-sm">
+              <span className="block truncate font-bold">🏪 {shop.shopName}</span>
+              <span className={verified ? "font-semibold text-go-700" : "font-semibold text-stamp underline"}>
+                {verified ? "✓ Verified shop" : "Not verified yet · Verify now"}
+              </span>
+            </Link>
+            <button type="button" onClick={() => logOut()} className="min-h-10 shrink-0 rounded-xl px-3 text-sm font-semibold text-brand-700 hover:bg-brand-50">
+              Log out
+            </button>
+          </div>
           <Stepper current={step} labels={["Describe job", "Best matches", "Invite"]} />
         </div>
       </header>
@@ -677,7 +717,7 @@ export default function HirePage() {
                       rank={i + 1}
                       hired={hiredId === card.id}
                       onHired={() => setHiredId(hiredId === card.id ? null : card.id)}
-                      invite={matchInviteMessage(card.name, job, interviewTime)}
+                      invite={matchInviteMessage(card.name, job, interviewTime, { name: shop.shopName, verified })}
                       inviteLabel="Invite for interview on WhatsApp"
                       originalLabel="Show full profile"
                     />

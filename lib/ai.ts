@@ -32,6 +32,7 @@ const isRateLimit = (err: unknown) => err instanceof ApiError && err.status === 
 export async function askForJson<T extends z.ZodType>(options: {
   system: string;
   prompt: string;
+  image?: { mimeType: string; data: string }; // base64, for questions about a photo
   schema: T;
   timeoutMs: number;
   check?: (data: z.infer<T>) => void; // throw BadAiAnswerError to reject an answer
@@ -50,7 +51,9 @@ export async function askForJson<T extends z.ZodType>(options: {
   const generate = (model: string) =>
     new GoogleGenAI({ apiKey }).models.generateContent({
       model,
-      contents: options.prompt,
+      contents: options.image
+        ? [{ role: "user", parts: [{ inlineData: options.image }, { text: options.prompt }] }]
+        : options.prompt,
       config: {
         systemInstruction: options.system,
         responseMimeType: "application/json",

@@ -125,6 +125,28 @@ The start page (`/`) asks one question: **I want to hire** or **I want work**.
 
 **How matching works:** plain code first picks the 12 workers whose wanted roles fit the job (people who can't come to Pune go last), turns each profile into plain sentences ("Can handle cash and UPI payments." / "Cannot ride a two-wheeler…"), and runs the same ranking as pasted replies: proof-checked ✓/✗/?, fairness rules, score and top 3.
 
+## Owner login and shop verification
+
+Shop owners must log in before hiring, so every invite comes from a known shop. Workers don't log in.
+
+1. **Log in (`/login`):** mobile number → 6-digit code. *Demo:* SMS isn't connected, so the code is shown on screen in a "Demo mode" box. Logging out keeps the account for next time.
+2. **Shop details (`/account`):** shop name, owner name (as on Aadhaar), type, area, full address, optional GST/Udyam number (format checked), and a photo of the shop front (shrunk on the phone to about 100 KB).
+3. **Shop photo check:** [IDfy](https://eve-api-docs.idfy.com) *Shop AI → Shop Image Validation* answers "is this a shop?" and "is it blurry?". A new photo needs a new check.
+4. **Aadhaar check via DigiLocker:** IDfy *ind_digilocker_fetch_documents* sends the owner to the government DigiLocker page, where they sign in and agree to share. Kaam Pakka keeps **only the name and the last 4 digits**, never the card, address or full number, and the name must match the owner name.
+5. Both checks passed → **✓ Verified shop** on `/hire`, and the WhatsApp invite says "*This shop is verified on Kaam Pakka (owner's Aadhaar and shop photo checked)*". Changing the photo or the owner name removes the badge until it's checked again.
+
+**Demo mode until IDfy keys are added.** IDfy gives keys only to businesses (email eve.support@idfy.com). Until then: the photo check uses our Gemini AI to answer the same two questions, and a clearly marked **"DEMO · not the real DigiLocker"** page stands in for DigiLocker. Every result says "Demo check · IDfy not connected yet". When the keys are added to `.env.local` and Vercel, the real IDfy calls switch on with no code change:
+
+```
+IDFY_ACCOUNT_ID=...            # every IDfy API
+IDFY_API_KEY=...
+IDFY_DIGILOCKER_KEY_ID=...     # DigiLocker, set up once by IDfy
+IDFY_DIGILOCKER_OU_ID=...
+IDFY_DIGILOCKER_SECRET=...     # as IDfy gives it; the code base64-encodes it
+```
+
+**Still demo, to replace before real users:** accounts live on the phone (browser storage), not a database; the login code isn't sent by SMS (needs an SMS provider such as MSG91 or Twilio); the exact field names in IDfy's final DigiLocker answer must be confirmed once IDfy activates the account (`readAadhaar` in `lib/idfy.ts` searches for them).
+
 ## How to run it locally
 
 1. Install [Node.js](https://nodejs.org) (LTS) and [git](https://git-scm.com).
@@ -149,6 +171,9 @@ The start page (`/`) asks one question: **I want to hire** or **I want work**.
 
 - `app/page.tsx`: start page (hire or find work) · `app/hire/page.tsx`: employer page · `app/work/page.tsx`: job seeker questionnaire
 - `lib/workers.ts`: worker profile format, questionnaire options, 24 sample workers, candidate picking · `app/workerStore.ts`: workers saved on this phone
+- `app/login/page.tsx`: phone + code login · `app/account/page.tsx`: shop details and the two checks · `app/verify/digilocker-demo/page.tsx`: demo DigiLocker
+- `lib/account.ts`: account and shop format, name matching, "verified" rule · `app/accountStore.ts`: login, logout, accounts on this phone
+- `lib/idfy.ts`: IDfy calls (shop photo, DigiLocker) · `app/api/verify/*`: shop-photo, aadhaar start / result / callback routes
 - `app/ui.tsx`: logo, step bar, cards · `app/speech.ts`: Listen and mic
 - `app/api/create-post`, `rank`, `samples`, `preview`: the four AI routes
 - `lib/ai.ts`: Gemini calls, `MODELS`, time limits, error messages

@@ -7,15 +7,18 @@ export function interviewMessage(name: string, roleTitle: string, interviewTime:
   return `${greeting} Thank you for applying for the ${roleTitle} job. Can you come for a short interview ${when}? Please reply YES to confirm.`;
 }
 
-// For someone from the Kaam Pakka worker list: they didn't apply, so say why we're writing.
+// For someone from the Kaam Pakka worker list: they didn't apply, so say who is writing and why.
 export function matchInviteMessage(
   name: string,
   job: { roleTitle: string; area: string; pay: string },
   interviewTime: string,
+  shop?: { name: string; verified: boolean },
 ) {
   const greeting = name ? `Namaste ${name}!` : "Namaste!";
   const when = interviewTime.trim() || "tomorrow";
-  return `${greeting} A shop in ${job.area} has a ${job.roleTitle} job (${job.pay}) that matches your Kaam Pakka profile. Can you come for a short interview ${when}? Please reply YES to confirm. You never pay any fee.`;
+  const who = shop ? `${shop.name} in ${job.area}` : `A shop in ${job.area}`;
+  const proof = shop?.verified ? " This shop is verified on Kaam Pakka (owner's Aadhaar and shop photo checked)." : "";
+  return `${greeting} ${who} has a ${job.roleTitle} job (${job.pay}) that matches your Kaam Pakka profile.${proof} Can you come for a short interview ${when}? Please reply YES to confirm. You never pay any fee.`;
 }
 
 export function checkInMessage(name: string) {

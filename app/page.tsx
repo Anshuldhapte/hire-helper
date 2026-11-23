@@ -70,6 +70,9 @@ export default function Start() {
             </span>
           </Link>
         ))}
+        <Link href="/request" className="text-center text-base font-semibold text-brand-700 underline underline-offset-4">
+          Need staff but prefer we contact you? Request workers →
+        </Link>
       </main>
 
       <footer className="mt-auto bg-brand-900 px-4 py-4 text-center text-sm font-medium text-white">
