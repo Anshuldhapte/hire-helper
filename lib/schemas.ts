@@ -17,6 +17,21 @@ export type CheckStatus = (typeof CHECK_STATUSES)[number];
 
 // The AI uses "" (an empty string) for "not written". Code treats "" like null.
 
+// ---- Help chat ----
+// Only the last few short messages are sent, so each chat call stays small and fast.
+export const MAX_CHAT_MESSAGES = 8;
+export const MAX_CHAT_CHARS = 400;
+export const ChatRequestSchema = z.object({
+  messages: z
+    .array(z.object({ role: z.enum(["user", "assistant"]), text: z.string().trim().min(1).max(MAX_CHAT_CHARS) }))
+    .min(1)
+    .max(MAX_CHAT_MESSAGES)
+    .refine((m) => m[m.length - 1].role === "user", "last message must be from the user"),
+});
+export type ChatMessage = z.infer<typeof ChatRequestSchema>["messages"][number];
+export const ChatAiSchema = z.object({ reply: z.string() });
+export type ChatResponse = { status: "ok"; reply: string } | { status: "error"; message: string };
+
 // ---- AI call 1: create post ----
 export const PostAiSchema = z.object({
   copied: z.object({

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Baloo_2, Rozha_One } from "next/font/google";
+import { ChatWidget } from "./ChatWidget";
 import "./globals.css";
 
 // Rozha One: the bold "काम पक्का" logo. Baloo 2: every other word on the page.
@@ -26,7 +27,10 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
     <html lang="en" className={`${rozha.variable} ${baloo.variable} h-full antialiased`}>
-      <body className="min-h-full flex flex-col">{children}</body>
+      <body className="min-h-full flex flex-col">
+        {children}
+        <ChatWidget />
+      </body>
     </html>
   );
 }
