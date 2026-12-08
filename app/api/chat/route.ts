@@ -1,4 +1,5 @@
 import { aiErrorResponse, askForJson, errorResponse, fixLineBreaks } from "@/lib/ai";
+import { rateLimit } from "@/lib/rateLimit";
 import { ChatAiSchema, ChatRequestSchema, type ChatResponse } from "@/lib/schemas";
 
 // Everything the helper knows. It answers only from these facts, so it can't invent
@@ -25,6 +26,8 @@ Rules:
 Return JSON: { "reply": "..." }.`;
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const parsed = ChatRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return errorResponse("Please type a shorter question.", 400);
 

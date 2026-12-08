@@ -1,4 +1,5 @@
 import { BadAiAnswerError, aiErrorResponse, askForJson, errorResponse, fixLineBreaks } from "@/lib/ai";
+import { rateLimit } from "@/lib/rateLimit";
 import { quoteIsIn, wordsAreIn } from "@/lib/quote";
 import { FIXED_QUESTIONS, parseOpenings, suggestedMustHaves } from "@/lib/roles";
 import {
@@ -25,6 +26,8 @@ const SYSTEM = `You help owners of small businesses in Pune and Maharashtra (win
 6. "questions": 1 to 3 short yes/no screening questions about the must-haves, in the owner's language. Don't ask about joining date or moving to Pune (the app always adds those).`;
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const body = await request.json().catch(() => null);
   const description = typeof body?.description === "string" ? body.description.trim() : "";
 

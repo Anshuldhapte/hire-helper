@@ -1,4 +1,5 @@
 import { aiErrorResponse, askForJson, errorResponse } from "@/lib/ai";
+import { rateLimit } from "@/lib/rateLimit";
 import { normalize, quoteIsIn } from "@/lib/quote";
 import {
   RankAiSchema,
@@ -29,6 +30,8 @@ For every applicant, using their id exactly as given:
 const keyWords = (text: string) => new Set(normalize(text).match(/[a-z]{5,}/g) ?? []);
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const parsed = RankRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return errorResponse("Please paste replies or tap Load sample applicants", 400);
   const { roleTitle, mustHaves, applicants } = parsed.data;

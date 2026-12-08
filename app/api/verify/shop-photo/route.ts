@@ -1,4 +1,5 @@
 import { randomUUID } from "node:crypto";
+import { rateLimit } from "@/lib/rateLimit";
 import { z } from "zod";
 import { aiErrorResponse, askForJson, errorResponse } from "@/lib/ai";
 import type { ShopPhotoResponse } from "@/lib/account";
@@ -15,6 +16,8 @@ const RequestSchema = z.object({
 const DemoSchema = z.object({ isShop: z.boolean(), isBlur: z.boolean() });
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const parsed = RequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return errorResponse("Please add a clear photo of the shop front.", 400);
   const base64 = parsed.data.photo.slice(parsed.data.photo.indexOf(",") + 1);

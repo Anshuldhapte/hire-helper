@@ -1,4 +1,5 @@
 import { BadAiAnswerError, aiErrorResponse, askForJson, errorResponse, fixLineBreaks } from "@/lib/ai";
+import { rateLimit } from "@/lib/rateLimit";
 import { SamplesAiSchema, SamplesRequestSchema, type SamplesResponse } from "@/lib/schemas";
 
 const SYSTEM = `You write practice data for a hiring app used by small business owners in Pune. Given a job, write exactly 8 short WhatsApp replies from people applying for it, as they really write.
@@ -10,6 +11,8 @@ const SYSTEM = `You write practice data for a hiring app used by small business 
 - Put them in a mixed order, not best first.`;
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const parsed = SamplesRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return errorResponse("Create a job post first.", 400);
   const { roleTitle, pay, area, shift, mustHaves } = parsed.data;

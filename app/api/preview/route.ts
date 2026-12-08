@@ -1,4 +1,5 @@
 import { BadAiAnswerError, aiErrorResponse, askForJson, errorResponse, fixLineBreaks } from "@/lib/ai";
+import { rateLimit } from "@/lib/rateLimit";
 import { digitsOf, normalize, toLatinDigits } from "@/lib/quote";
 import { PreviewAiSchema, PreviewRequestSchema, type PreviewResponse } from "@/lib/schemas";
 
@@ -12,6 +13,8 @@ Also translate each screening question into simple spoken Marathi (questionsMara
 const MISMATCH = "Preview didn't match the job. Please try again.";
 
 export async function POST(request: Request) {
+  const limited = rateLimit(request);
+  if (limited) return limited;
   const parsed = PreviewRequestSchema.safeParse(await request.json().catch(() => null));
   if (!parsed.success) return errorResponse("Create a job post first.", 400);
   const job = parsed.data;
