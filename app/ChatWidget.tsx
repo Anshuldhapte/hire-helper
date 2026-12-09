@@ -62,7 +62,7 @@ export function ChatWidget() {
         <div
           role="dialog"
           aria-label="Kaam Pakka help chat"
-          className="fixed bottom-24 right-4 z-50 flex h-[min(520px,calc(100dvh-8rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-3xl bg-white shadow-[0_12px_40px_rgba(20,43,110,0.25)] ring-1 ring-brand-100"
+          className="fixed bottom-24 right-4 z-50 flex h-[min(520px,calc(100dvh-8rem))] w-[min(380px,calc(100vw-2rem))] flex-col overflow-hidden rounded-2xl border-2 border-ink bg-white shadow-[6px_6px_0_var(--color-ink)]"
         >
           <div className="flex items-center justify-between bg-brand-600 px-4 py-3 text-white">
             <p className="font-bold">Kaam Pakka help</p>

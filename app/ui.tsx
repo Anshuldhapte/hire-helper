@@ -5,10 +5,10 @@ import type { CheckStatus } from "@/lib/schemas";
 export type Message = { tone: "yellow" | "red"; text: string } | null;
 
 export const buttonBase =
-  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-semibold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4";
-export const primaryButton = `${buttonBase} bg-brand-600 text-white shadow-sm hover:bg-brand-700 focus-visible:ring-brand-200`;
-export const secondaryButton = `${buttonBase} border border-brand-200 bg-white text-brand-700 hover:bg-brand-50 focus-visible:ring-brand-100`;
-export const whatsappButton = `${buttonBase} bg-go-600 text-white shadow-sm hover:bg-go-700 focus-visible:ring-go-100`;
+  "inline-flex min-h-12 items-center justify-center gap-2 rounded-xl px-5 py-3 text-base font-bold transition active:scale-[0.98] disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-4";
+export const primaryButton = `${buttonBase} border-2 border-ink bg-brand-600 text-white shadow-[3px_3px_0_var(--color-ink)] hover:-translate-y-0.5 hover:bg-brand-700 active:translate-y-0 active:shadow-none focus-visible:ring-brand-200`;
+export const secondaryButton = `${buttonBase} border-2 border-ink bg-white text-ink hover:bg-paper focus-visible:ring-brand-100`;
+export const whatsappButton = `${buttonBase} border-2 border-ink bg-go-600 text-white shadow-[3px_3px_0_var(--color-ink)] hover:-translate-y-0.5 hover:bg-go-700 active:translate-y-0 active:shadow-none focus-visible:ring-go-100`;
 
 // "काम" in ink, "पक्का" in red inside a tilted circle, like a clean rubber stamp.
 export function Logo() {
@@ -40,10 +40,10 @@ export function Stepper({ current, labels = STEPS }: { current: number; labels?:
             <span
               className={`flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-sm font-bold ${
                 active
-                  ? "bg-brand-600 text-white ring-4 ring-brand-100"
+                  ? "bg-ink text-white ring-4 ring-marigold-300"
                   : done
                     ? "bg-go-600 text-white"
-                    : "bg-white text-muted ring-1 ring-slate-200"
+                    : "border border-dashed border-muted bg-paper text-muted"
               }`}
             >
               {done ? "✓" : step}
@@ -60,7 +60,7 @@ export function Card({ children, className = "", id }: { children: ReactNode; cl
   return (
     <section
       id={id}
-      className={`rise-in rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(20,43,110,0.08)] ring-1 ring-brand-100 ${className}`}
+      className={`rise-in rounded-2xl border border-line bg-white p-5 ring-0 ring-brand-100 ${className}`}
     >
       {children}
     </section>
@@ -70,11 +70,11 @@ export function Card({ children, className = "", id }: { children: ReactNode; cl
 export function StepTitle({ step, title, hint }: { step: number; title: string; hint: string }) {
   return (
     <div className="mb-4 flex items-start gap-3">
-      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-marigold-400 text-base font-bold text-ink">
+      <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border-2 border-ink bg-marigold-400 font-display text-lg text-ink">
         {step}
       </span>
       <div>
-        <h2 className="text-xl font-bold leading-tight">{title}</h2>
+        <h2 className="text-[22px] font-extrabold leading-tight tracking-tight">{title}</h2>
         <p className="mt-1 text-base text-muted">{hint}</p>
       </div>
     </div>

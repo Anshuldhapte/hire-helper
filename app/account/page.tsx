@@ -56,7 +56,7 @@ export default function AccountPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-brand-100 bg-white/70 px-4 pb-5 pt-6">
+      <header className="ledger border-b-2 border-ink px-4 pb-5 pt-6">
         <div className="mx-auto flex max-w-[480px] items-start justify-between gap-3">
           <Link href="/" aria-label="Kaam Pakka home">
             <Logo />

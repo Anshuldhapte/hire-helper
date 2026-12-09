@@ -487,7 +487,7 @@ function HireScreen({ shop, verified }: { shop: Shop; verified: boolean }) {
   return (
     <div className="flex flex-1 flex-col">
       {/* ---- Header ---- */}
-      <header className="border-b border-brand-100 bg-white/70 px-4 pb-5 pt-6">
+      <header className="ledger border-b-2 border-ink px-4 pb-5 pt-6">
         <div className="mx-auto max-w-[480px]">
           <div className="flex items-start justify-between gap-3">
             <Link href="/" aria-label="Kaam Pakka home">
@@ -861,7 +861,7 @@ function HireScreen({ shop, verified }: { shop: Shop; verified: boolean }) {
 
         {/* ======== Optional: rank replies the owner got on WhatsApp ======== */}
         {job && (
-        <details className="rise-in rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(20,43,110,0.08)] ring-1 ring-brand-100">
+        <details className="rise-in rounded-2xl border border-line bg-white p-5 ring-0 ring-brand-100">
           <summary className="cursor-pointer text-lg font-bold">Got replies on WhatsApp? Rank them too</summary>
           <p className="mb-3 mt-2 text-base text-muted">
             Paste all replies at once. Put a blank line between people, or paste a copied WhatsApp chat.
@@ -946,7 +946,7 @@ function HireScreen({ shop, verified }: { shop: Shop; verified: boolean }) {
             )}
 
             {[...result.notEnoughInfo, ...result.unchecked].length > 0 && (
-              <details className="rounded-3xl bg-white/70 p-5 ring-1 ring-slate-200">
+              <details className="rounded-2xl bg-white/70 p-5 ring-1 ring-slate-200">
                 <summary className="cursor-pointer text-base font-bold text-muted">
                   Not enough info ({result.notEnoughInfo.length + result.unchecked.length})
                 </summary>
@@ -991,7 +991,7 @@ function ResultCard({
   const inviteLink = card.phone && invite ? whatsappLink(card.phone, invite) : card.whatsapp;
   return (
     <article
-      className={`rise-in rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(20,43,110,0.08)] ring-1 ${rank === 1 ? "ring-2 ring-marigold-400" : "ring-brand-100"}`}
+      className={`rise-in rounded-2xl bg-white p-5 ${rank === 1 ? "border-2 border-ink shadow-[5px_5px_0_var(--color-marigold-400)]" : "border border-line"}`}
       style={{ animationDelay: `${(rank - 1) * 80}ms` }}
     >
       <div className="flex items-center gap-3">

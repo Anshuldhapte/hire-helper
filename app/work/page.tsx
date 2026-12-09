@@ -293,7 +293,7 @@ export default function WorkPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-brand-100 bg-white/70 px-4 pb-4 pt-6">
+      <header className="ledger border-b-2 border-ink px-4 pb-4 pt-6">
         <div className="mx-auto max-w-[480px]">
           <div className="flex items-start justify-between gap-3">
             <Link href="/" aria-label="Kaam Pakka home">

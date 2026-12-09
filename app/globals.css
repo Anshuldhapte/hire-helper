@@ -16,13 +16,14 @@
   /* The red of the "पक्का" stamp. */
   --color-stamp: #c62828;
 
-  --color-brand-50: #eef3ff;
-  --color-brand-100: #dbe6ff;
-  --color-brand-200: #bcd0ff;
-  --color-brand-500: #3b6bf0;
-  --color-brand-600: #2450d6;
-  --color-brand-700: #1c3fb0;
-  --color-brand-900: #142b6e;
+  /* Register ink: the deep blue-green of a shop ledger pen, not a SaaS blue. */
+  --color-brand-50: #e9f2f1;
+  --color-brand-100: #cfe2df;
+  --color-brand-200: #a6c9c4;
+  --color-brand-500: #2f7d78;
+  --color-brand-600: #12575a;
+  --color-brand-700: #0c4346;
+  --color-brand-900: #082c2f;
 
   --color-go-50: #ecfdf3;
   --color-go-100: #d1fadf;
@@ -34,9 +35,11 @@
   --color-marigold-400: #fbb437;
   --color-marigold-800: #8a4b05;
 
-  --color-cream: #fff9f0;
-  --color-ink: #0f172a;
-  --color-muted: #475569;
+  --color-cream: #f6f1e7;
+  --color-paper: #fbf8f2;
+  --color-line: #ddd3c2;
+  --color-ink: #1b1a17;
+  --color-muted: #5b5548;
   --color-danger: #b42318;
 }
 
@@ -44,6 +47,23 @@ body {
   background: var(--color-cream);
   color: var(--color-ink);
   font-family: var(--font-sans);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Ruled ledger paper behind the page header. */
+.ledger {
+  background-color: var(--color-paper);
+  background-image: repeating-linear-gradient(to bottom, transparent 0 31px, #ece4d4 31px 32px);
+}
+
+/* Linked cards step up on hover. */
+@media (hover: hover) {
+  .lift {
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+  }
+  .lift:hover {
+    transform: translateY(-2px);
+  }
 }
 
 /* Cards rise in gently as each step appears. */
@@ -86,7 +106,8 @@ body {
 
 @media (prefers-reduced-motion: reduce) {
   .rise-in,
-  .skeleton {
+  .skeleton,
+  .lift {
     animation: none;
   }
 }

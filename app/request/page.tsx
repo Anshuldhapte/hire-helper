@@ -80,7 +80,7 @@ export default function RequestWorkersPage() {
 
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-brand-100 bg-white/70 px-4 pb-5 pt-6">
+      <header className="ledger border-b-2 border-ink px-4 pb-5 pt-6">
         <div className="mx-auto max-w-[480px]">
           <Link href="/" aria-label="Kaam Pakka home">
             <Logo />

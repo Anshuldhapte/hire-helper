@@ -5,78 +5,99 @@ import { Logo } from "./ui";
 const DOORS = [
   {
     href: "/hire",
-    emoji: "🏪",
+    tag: "For shop owners",
     title: "I want to hire",
     local: "मला कामगार हवा · मुझे स्टाफ चाहिए",
     steps: ["Describe the job in one line", "See the 3 best workers, with proof", "Invite them on WhatsApp for tomorrow"],
     cta: "Find workers",
+    dark: true,
   },
   {
     href: "/work",
-    emoji: "🙋",
+    tag: "For workers · free",
     title: "I want work",
     local: "मला काम हवे · मुझे काम चाहिए",
     steps: ["Answer a few easy questions", "Tell us what you can do and where you worked", "Shops message you on WhatsApp"],
     cta: "Find work",
+    dark: false,
   },
 ];
 
 export default function Start() {
   return (
     <div className="flex flex-1 flex-col">
-      <header className="border-b border-brand-100 bg-white/70 px-4 pb-6 pt-6">
+      <header className="ledger border-b-2 border-ink px-4 pb-7 pt-6">
         <div className="mx-auto max-w-[480px]">
           <div className="flex items-start justify-between gap-3">
             <Logo />
-            <span className="mt-2 rounded-full bg-go-50 px-3 py-1 text-center text-xs font-semibold leading-snug text-go-700 ring-1 ring-go-100">
-              एक रुपया फीस नहीं · No fee for workers
+            <span className="mt-2 rounded-md border-2 border-go-700 bg-white px-2.5 py-1 text-center text-xs font-bold leading-snug text-go-700">
+              एक रुपया फीस नहीं
+              <br />
+              No fee for workers
             </span>
           </div>
-          <p className="mt-3 text-[18px] font-semibold leading-snug">स्टाफ पक्का, काम पक्का</p>
+          <h1 className="mt-6 text-[30px] font-extrabold leading-[1.1] tracking-tight text-ink">
+            Staff for Pune shops.
+            <br />
+            <span className="text-brand-600">A shortlist of 3, not 40 random calls.</span>
+          </h1>
+          <p className="mt-3 text-lg font-semibold leading-snug">स्टाफ पक्का, काम पक्का</p>
           <p className="text-sm text-muted">Trusted staff. Confirmed jobs.</p>
-          <p className="mt-3 text-base font-medium text-brand-700">A shortlist of 3 trusted workers, not 40 random calls.</p>
         </div>
       </header>
 
-      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 py-6">
-        <h1 className="text-xl font-bold">What do you want to do?</h1>
+      <main className="mx-auto flex w-full max-w-[480px] flex-col gap-5 px-4 py-7">
+        <h2 className="text-sm font-bold uppercase tracking-[0.2em] text-muted">What do you want to do?</h2>
         {DOORS.map((d) => (
           <Link
             key={d.href}
             href={d.href}
-            className="rise-in group block rounded-3xl bg-white p-5 shadow-[0_8px_30px_rgba(20,43,110,0.08)] ring-1 ring-brand-100 transition hover:ring-brand-500 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-200"
+            className={`rise-in lift group block rounded-2xl border-2 border-ink p-5 shadow-[5px_5px_0_var(--color-ink)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-marigold-300 ${
+              d.dark ? "bg-brand-700 text-white" : "bg-white text-ink"
+            }`}
           >
-            <div className="flex items-center gap-3">
-              <span className="text-4xl" aria-hidden>
-                {d.emoji}
-              </span>
-              <div>
-                <h2 className="text-2xl font-bold leading-tight">{d.title}</h2>
-                <p className="text-base font-semibold text-muted">{d.local}</p>
-              </div>
-            </div>
-            <ol className="mt-4 flex flex-col gap-2">
+            <p className={`text-xs font-bold uppercase tracking-[0.18em] ${d.dark ? "text-marigold-300" : "text-brand-600"}`}>{d.tag}</p>
+            <h3 className="mt-1 text-[28px] font-extrabold leading-tight tracking-tight">{d.title}</h3>
+            <p className={`text-base font-semibold ${d.dark ? "text-brand-100" : "text-muted"}`}>{d.local}</p>
+            <ol className={`mt-4 flex flex-col border-t ${d.dark ? "border-white/25" : "border-line"}`}>
               {d.steps.map((step, i) => (
-                <li key={step} className="flex gap-3 text-base">
-                  <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-marigold-400 text-sm font-bold text-ink">
-                    {i + 1}
-                  </span>
+                <li
+                  key={step}
+                  className={`flex items-baseline gap-3 border-b py-2.5 text-base ${d.dark ? "border-white/25" : "border-line"}`}
+                >
+                  <span className={`w-6 shrink-0 font-display text-xl ${d.dark ? "text-marigold-300" : "text-stamp"}`}>{i + 1}</span>
                   {step}
                 </li>
               ))}
             </ol>
-            <span className="mt-5 flex min-h-12 items-center justify-center rounded-xl bg-brand-600 text-base font-semibold text-white group-hover:bg-brand-700">
-              {d.cta} →
+            <span
+              className={`mt-5 flex min-h-12 items-center justify-between rounded-xl border-2 px-5 text-base font-bold transition ${
+                d.dark
+                  ? "border-marigold-400 bg-marigold-400 text-ink group-hover:bg-marigold-300"
+                  : "border-ink bg-ink text-white group-hover:bg-brand-700"
+              }`}
+            >
+              {d.cta}
+              <span aria-hidden className="transition-transform group-hover:translate-x-1">
+                →
+              </span>
             </span>
           </Link>
         ))}
-        <Link href="/request" className="text-center text-base font-semibold text-brand-700 underline underline-offset-4">
+        <Link
+          href="/request"
+          className="flex min-h-12 items-center justify-center rounded-xl border-2 border-dashed border-ink/40 px-4 text-center text-base font-semibold text-brand-700 underline decoration-2 underline-offset-4 hover:border-ink"
+        >
           Need staff but prefer we contact you? Request workers →
         </Link>
       </main>
 
-      <footer className="mt-auto bg-brand-900 px-4 py-4 text-center text-sm font-medium text-white">
-        Pay only when a worker joins · Free replacement within 30 days · Workers never pay a fee
+      <footer className="mt-auto border-t-2 border-ink bg-ink px-4 py-5 text-sm font-medium text-white">
+        <ul className="mx-auto flex max-w-[480px] flex-col gap-1.5">
+          <li>· Pay only when a worker joins</li>
+          <li>· Free replacement within 30 days</li>
+          <li>· Workers never pay a fee</li>
+        </ul>
       </footer>
     </div>
   );
